@@ -1,0 +1,277 @@
+/* ==========================================================================
+   TEMA COKLAT, HITAM, & PUTIH (OBSIDIAN BLACK, PURE WHITE & WARM CHESTNUT)
+   ========================================================================== */
+:root {
+  --theme-canvas: #f7f6f4;        /* Latar utama: putih tulang sangat bersih */
+  --theme-surface: #ffffff;       /* Latar kartu & modal: putih murni */
+  --theme-black: #121212;         /* Sidebar & teks utama: hitam pekat */
+  --theme-black-deep: #090909;    /* Footer sidebar: hitam gelap */
+  --theme-black-soft: #262626;    /* Border & hover gelap di sidebar */
+  --theme-brown: #6b4423;         /* Tombol aksi utama: coklat kayu hangat */
+  --theme-brown-hover: #4e3018;   /* Hover tombol utama: coklat tua */
+  --theme-brown-light: #c8ad90;   /* Aksen coklat muda untuk garis & highlight */
+  --theme-brown-tint: #f3ece4;    /* Sorotan lembut & header tabel */
+  --theme-border: #e2dcd5;        /* Garis tepi kartu & input */
+  --theme-muted: #57534e;         /* Subteks abu-abu kehitaman hangat */
+}
+
+/* Kunci viewport utama */
+html,
+body {
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  background-color: var(--theme-canvas) !important;
+  color: var(--theme-black) !important;
+}
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar Menu Kiri: Hitam Pekat dengan Aksen Coklat */
+.sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--theme-black) !important;
+  border-right: 1px solid var(--theme-black-soft) !important;
+  transition: transform 0.25s ease-in-out;
+}
+
+.sidebar .border-slate-800,
+.sidebar .border-slate-800\/90,
+.sidebar .border-slate-700\/70 {
+  border-color: rgba(200, 173, 144, 0.2) !important;
+}
+
+.sidebar .bg-slate-800\/70 {
+  background-color: #1c1917 !important;
+}
+
+.sidebar .bg-slate-950\/40 {
+  background-color: var(--theme-black-deep) !important;
+}
+
+.sidebar .nav-btn {
+  color: #e7e5e4 !important;
+}
+
+.sidebar .nav-btn:hover {
+  background-color: #241f1c !important;
+  color: #ffffff !important;
+}
+
+/* Menu Navigasi Aktif: Coklat Hangat berbingkai Coklat Muda */
+.sidebar .nav-btn.bg-sky-600\/20 {
+  background-color: rgba(107, 68, 35, 0.55) !important;
+  border-color: rgba(200, 173, 144, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Drawer responsif untuk layar mobile (< 768px) */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+}
+
+/* Area Konten Utama dijadikan Flex Column agar Header terkunci di atas */
+.main-content {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  background-color: var(--theme-canvas) !important;
+}
+
+/* Top Navbar Tetap / Diam di Atas: Putih Murni */
+.main-content > header {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  z-index: 20;
+  background-color: var(--theme-surface) !important;
+  border-bottom: 1px solid var(--theme-border) !important;
+}
+
+/* Area Workspace di bawah Header yang dapat di-scroll secara independen */
+.workspace-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+/* Kartu, Kontainer, & Input Form: Putih Murni */
+.main-content .bg-white {
+  background-color: var(--theme-surface) !important;
+}
+
+.main-content .bg-slate-50,
+.main-content .bg-slate-50\/80,
+.main-content .bg-slate-50\/70,
+.main-content .bg-slate-50\/60 {
+  background-color: #f9f7f5 !important;
+}
+
+.main-content .border-slate-200,
+.main-content .border-slate-200\/80,
+.main-content .border-slate-100 {
+  border-color: var(--theme-border) !important;
+}
+
+/* Tipografi Teks Utama Hitam & Subteks */
+.main-content .text-slate-900,
+.main-content .text-slate-800 {
+  color: var(--theme-black) !important;
+}
+
+.main-content .text-slate-600,
+.main-content .text-slate-500 {
+  color: var(--theme-muted) !important;
+}
+
+/* Header & Baris Tabel */
+.main-content thead tr {
+  background-color: var(--theme-brown-tint) !important;
+  color: var(--theme-black) !important;
+}
+
+.main-content tbody tr:hover {
+  background-color: #f7f3ee !important;
+}
+
+/* Tombol Utama: Coklat & Hitam */
+.main-content .bg-indigo-600,
+.main-content .bg-emerald-600 {
+  background-color: var(--theme-brown) !important;
+  color: #ffffff !important;
+}
+
+.main-content .bg-indigo-600:hover,
+.main-content .hover\:bg-indigo-700:hover,
+.main-content .bg-emerald-600:hover,
+.main-content .hover\:bg-emerald-700:hover {
+  background-color: var(--theme-brown-hover) !important;
+}
+
+.main-content .bg-slate-900 {
+  background-color: var(--theme-black) !important;
+  color: #ffffff !important;
+}
+
+.main-content .bg-slate-900:hover,
+.main-content .hover\:bg-slate-800:hover {
+  background-color: var(--theme-brown) !important;
+}
+
+/* Aksen Teks & Latar Sorotan Coklat */
+.main-content .text-indigo-700,
+.main-content .text-indigo-600 {
+  color: var(--theme-brown) !important;
+}
+
+.main-content .bg-indigo-50,
+.main-content .bg-indigo-50\/30,
+.main-content .bg-indigo-50\/40 {
+  background-color: var(--theme-brown-tint) !important;
+}
+
+/* Area Latar Pratinjau Kertas A4 */
+.main-content .bg-slate-200\/70 {
+  background-color: #e6dfd6 !important;
+}
+
+/* Custom Scrollbar bernuansa Coklat Muda */
+.workspace-scroll::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-brown-light);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-brown);
+}
+
+/* Styling Dokumen Surat Resmi A4 (Putih Bersih & Teks Hitam untuk Cetak) */
+.a4-paper {
+  font-family: 'Times New Roman', Times, serif;
+  color: #000000;
+  background: #ffffff !important;
+  line-height: 1.55;
+}
+
+/* Pengaturan Cetak / Save as PDF (@media print) */
+@media print {
+  html,
+  body,
+  .app-layout,
+  .main-content,
+  .workspace-scroll {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .sidebar,
+  #sidebar-backdrop {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible !important;
+  }
+
+  #print-area {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 16mm 20mm !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    z-index: 99999 !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
