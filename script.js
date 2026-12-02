@@ -2262,7 +2262,9 @@ function saveVerifiedDocumentState() {
   showToast('Dokumen verifikasi & konfigurasi TTE QR berhasil disahkan.');
 }
 
-function printVerifikasiDocument() {
+function printVerifikasiDocument() 
+{
+  
   const printArea = document.getElementById('print-area');
   printArea.innerHTML = buildVerifikasiDocumentHTML('ver-qr-print');
 
@@ -2281,6 +2283,51 @@ function printVerifikasiDocument() {
   setTimeout(() => {
     window.print();
   }, 150);
+}
+async function exportVerifikasiJPG() {
+  const previewEl = document.getElementById('live-verifikasi-preview');
+  if (!previewEl) return;
+
+  if (typeof window.html2canvas !== 'function') {
+    showToast('Library html2canvas belum siap. Periksa koneksi internet Anda.', 'error');
+    return;
+  }
+
+  // Ambil nomor dokumen untuk penamaan file
+  const sourceVal = document.getElementById('ver-source-select')?.value || 'manual';
+  let docNomor = document.getElementById('ver-doc-nomor')?.value.trim() || '001-VER-NR';
+  if (sourceVal !== 'manual') {
+    const slot = appState.suratSlots.find((item) => item.urut === sourceVal);
+    if (slot) docNomor = slot.nomorLengkap;
+  }
+  const safeFileName = `Dokumen_Terverifikasi_${docNomor.replace(/[\/\\:*?"<>|]/g, '-')}.jpg`;
+
+  showToast('Sedang memproses gambar JPG resolusi tinggi...', 'warning');
+
+  try {
+    // Render elemen A4 menjadi canvas dengan skala 2x agar teks & QR tajam
+    const canvas = await window.html2canvas(previewEl, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+    });
+
+    // Konversi canvas ke format JPEG kualitas 95% dan picu unduhan
+    const imgDataUrl = canvas.toDataURL('image/jpeg', 0.95);
+    const link = document.createElement('a');
+    link.href = imgDataUrl;
+    link.download = safeFileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    showToast(`Berhasil diekspor: ${safeFileName}`);
+  } catch (err) {
+    console.error('Gagal mengekspor ke JPG:', err);
+    showToast('Terjadi kesalahan saat mengekspor dokumen ke JPG.', 'error');
+  }
 }
 
 // =========================================================
